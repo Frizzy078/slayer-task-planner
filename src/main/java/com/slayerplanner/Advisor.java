@@ -109,10 +109,10 @@ public final class Advisor
 		if (opt.style != null)
 		{
 			a.style = opt.style;
-			a.styleReason = "zelf gekozen";
+			a.styleReason = "chosen by you";
 			if (!order.contains(opt.style))
 			{
-				a.warnings.add(opt.style.getLabel() + " is voor deze task niet de gebruikelijke stijl.");
+				a.warnings.add(opt.style.getLabel() + " is not the usual style for this task.");
 			}
 			return;
 		}
@@ -130,12 +130,12 @@ public final class Advisor
 			if (requirementsMet(s))
 			{
 				a.style = s;
-				a.styleReason = s == order.get(0) ? "aanbevolen voor deze task" : "beste stijl met wat je hebt";
+				a.styleReason = s == order.get(0) ? "recommended for this task" : "best style with what you own";
 				return;
 			}
 		}
 		a.style = withWeapon != null ? withWeapon : order.get(0);
-		a.styleReason = "aanbevolen voor deze task";
+		a.styleReason = "recommended for this task";
 	}
 
 	private boolean requirementsMet(Style s)
@@ -158,7 +158,7 @@ public final class Advisor
 		if (r == null && slot == Slot.SHIELD && dragonShieldNeeded)
 		{
 			return new TaskInfo.Requirement(ANTI_DRAGON_SHIELDS,
-				"Anti-dragon shield tegen drakenvuur (niet nodig met super antifire)");
+				"Anti-dragon shield against dragonfire (not needed with super antifire)");
 		}
 		return r;
 	}
@@ -181,7 +181,7 @@ public final class Advisor
 			}
 			if (matching.isEmpty())
 			{
-				a.warnings.add("Konar stuurt je naar " + opt.konarArea + "; die plek staat niet in mijn lijst. Hieronder de andere plekken.");
+				a.warnings.add("Konar sends you to " + opt.konarArea + "; that area is not in my list. Other spots are shown below.");
 				konar = false;
 			}
 			else
@@ -203,11 +203,11 @@ public final class Advisor
 
 		if (opt.preferKourend && !sorted.isEmpty() && !sorted.get(0).isKourend())
 		{
-			a.warnings.add("Deze task kun je niet in Kourend (Catacombs/Karuulm/Chasm) doen.");
+			a.warnings.add("This task can't be done in Kourend (Catacombs/Karuulm/Chasm).");
 		}
 		if (opt.useCannon && !sorted.isEmpty() && !sorted.get(0).isCannon())
 		{
-			a.tips.add("Op " + sorted.get(0).getName() + " kun/hoef je geen cannon te gebruiken.");
+			a.tips.add("At " + sorted.get(0).getName() + " you can't (or don't need to) use a cannon.");
 		}
 		for (Location l : sorted)
 		{
@@ -257,7 +257,7 @@ public final class Advisor
 				case SHIELD:
 					if (weapon != null && weapon.gear.isTwoHanded() && requirement(s, Slot.SHIELD) == null)
 					{
-						a.gear.add(new Advice.GearPick(slot, null, -1, null, "leeg: tweehandig wapen", false));
+						a.gear.add(new Advice.GearPick(slot, null, -1, null, "empty: two-handed weapon", false));
 					}
 					else
 					{
@@ -273,7 +273,7 @@ public final class Advisor
 		}
 		if (dragonShieldNeeded)
 		{
-			a.tips.add("Met een super antifire hoef je geen anti-dragon shield te dragen.");
+			a.tips.add("With a super antifire you don't need an anti-dragon shield.");
 		}
 		return weapon;
 	}
@@ -330,11 +330,11 @@ public final class Advisor
 		if (weapon == null)
 		{
 			List<Gear> opts = req != null ? req.getOptions() : GearData.tiers(s, Slot.WEAPON);
-			String sugg = req != null ? labels(opts) : "bijv. " + opts.get(opts.size() - 1).getPattern().getLabel();
+			String sugg = req != null ? labels(opts) : "e.g. " + opts.get(opts.size() - 1).getPattern().getLabel();
 			a.gear.add(new Advice.GearPick(Slot.WEAPON, null, -1, sugg, req != null ? req.getReason() : null, req != null));
 			a.warnings.add(req != null
-				? "Verplicht wapen ontbreekt: " + labels(req.getOptions()) + " (" + req.getReason() + ")."
-				: "Geen " + s.getLabel() + "-wapen gevonden in je bank.");
+				? "Required weapon missing: " + labels(req.getOptions()) + " (" + req.getReason() + ")."
+				: "No " + s.getLabel() + " weapon found in your bank.");
 			return;
 		}
 		String note = weapon.gear.getNote();
@@ -359,9 +359,9 @@ public final class Advisor
 			Chosen c = firstOwned(ammo, false);
 			if (c == null)
 			{
-				a.gear.add(new Advice.GearPick(Slot.AMMO, null, -1, "bijv. " + ammo.get(ammo.size() - 1).getPattern().getLabel(),
-					"munitie voor je " + weapon.entry.getName(), false));
-				a.warnings.add("Geen munitie gevonden voor je " + weapon.entry.getName() + ".");
+				a.gear.add(new Advice.GearPick(Slot.AMMO, null, -1, "e.g. " + ammo.get(ammo.size() - 1).getPattern().getLabel(),
+					"ammo for your " + weapon.entry.getName(), false));
+				a.warnings.add("No ammo found for your " + weapon.entry.getName() + ".");
 			}
 			else
 			{
@@ -371,7 +371,7 @@ public final class Advisor
 		}
 		if (weapon != null && weapon.gear.supports(AttackType.LIGHT))
 		{
-			a.gear.add(new Advice.GearPick(Slot.AMMO, null, -1, null, "darts zitten in je blowpipe", false));
+			a.gear.add(new Advice.GearPick(Slot.AMMO, null, -1, null, "darts are loaded in your blowpipe", false));
 			return;
 		}
 		Chosen c = firstOwned(GearData.tiers(s, Slot.AMMO), false);
@@ -394,7 +394,7 @@ public final class Advisor
 		}
 		if (c == null)
 		{
-			String sugg = tiers.isEmpty() ? null : "bijv. " + tiers.get(tiers.size() - 1).getPattern().getLabel();
+			String sugg = tiers.isEmpty() ? null : "e.g. " + tiers.get(tiers.size() - 1).getPattern().getLabel();
 			a.gear.add(new Advice.GearPick(slot, null, -1, sugg, null, false));
 			return;
 		}
@@ -407,7 +407,7 @@ public final class Advisor
 		if (c == null)
 		{
 			a.gear.add(new Advice.GearPick(slot, null, -1, labels(req.getOptions()), req.getReason(), true));
-			a.warnings.add("Verplicht: " + labels(req.getOptions()) + " (" + req.getReason() + "). Niet gevonden in je bank.");
+			a.warnings.add("Required: " + labels(req.getOptions()) + " (" + req.getReason() + "). Not found in your bank.");
 		}
 		else
 		{
@@ -466,39 +466,39 @@ public final class Advisor
 				List<AttackType> types = weapon.gear.getTypes();
 				if (weak != null && weapon.gear.supports(weak))
 				{
-					sb.append("Kies een ").append(weak.getLabel()).append("-aanval: dit monster is zwak voor ")
+					sb.append("Use a ").append(weak.getLabel()).append(" attack: this monster is weak to ")
 						.append(weak.getLabel()).append('.');
 				}
 				else
 				{
 					if (!types.isEmpty())
 					{
-						sb.append("Kies een ").append(types.get(0).getLabel()).append("-aanval (beste van je ")
+						sb.append("Use a ").append(types.get(0).getLabel()).append(" attack (best for your ")
 							.append(name).append(").");
 					}
 					if (weak != null)
 					{
 						Chosen alt = bestSupporting(s, weak);
-						sb.append(" Let op: dit monster is zwak voor ").append(weak.getLabel()).append("; ");
+						sb.append(" Note: this monster is weak to ").append(weak.getLabel()).append("; ");
 						sb.append(alt != null
-							? "je " + alt.entry.getName() + " kan dat wel."
-							: "je hebt geen " + weak.getLabel() + "-wapen (bijv. Abyssal bludgeon of Dragon warhammer).");
+							? "your " + alt.entry.getName() + " can do that."
+							: "you don't own a " + weak.getLabel() + " weapon (e.g. Abyssal bludgeon or Dragon warhammer).");
 					}
 				}
-				sb.append(" Aggressive = Strength-XP, Accurate = Attack-XP, Defensive = Defence-XP, Controlled = verdeeld.");
+				sb.append(" Aggressive = Strength XP, Accurate = Attack XP, Defensive = Defence XP, Controlled = shared.");
 				break;
 			}
 			case RANGED:
 			{
 				List<AttackType> types = weapon.gear.getTypes();
-				sb.append("Zet je ").append(name).append(" op Rapid (snelste aanval); Longrange geeft ook Defence-XP.");
+				sb.append("Set your ").append(name).append(" to Rapid (fastest); Longrange also gives Defence XP.");
 				if (!types.isEmpty())
 				{
 					sb.append(" Type: ").append(types.get(0).getLabel()).append('.');
 				}
 				if (weak != null && !weapon.gear.supports(weak))
 				{
-					sb.append(" Dit monster is zwak voor ").append(weak.getLabel()).append('.');
+					sb.append(" This monster is weak to ").append(weak.getLabel()).append('.');
 				}
 				break;
 			}
@@ -507,25 +507,25 @@ public final class Advisor
 				String note = weapon.gear.getNote();
 				if (note != null && note.toLowerCase(Locale.ROOT).contains("autocast"))
 				{
-					sb.append("Stel autocast in op je ").append(name).append(": ").append(note).append('.');
-					sb.append(" Neem runes mee (rune pouch).");
+					sb.append("Set autocast on your ").append(name).append(": ").append(note).append('.');
+					sb.append(" Bring runes (rune pouch).");
 				}
 				else
 				{
-					sb.append("Je ").append(name).append(" heeft een eigen spell: kies Accurate (of Longrange voor Defence-XP).");
+					sb.append("Your ").append(name).append(" has a built-in spell: use Accurate (or Longrange for Defence XP).");
 				}
 				if (task.getWeakElement() != null)
 				{
 					String el = task.getWeakElement();
-					sb.append(" Dit monster is zwak voor ").append(el).append("-spells: met een gewone staff is ")
-						.append(el).append(" Surge/Wave extra sterk.");
+					sb.append(" This monster is weak to ").append(el).append(" spells: with a regular staff, ")
+						.append(el).append(" Surge/Wave is extra strong.");
 				}
 				break;
 			}
 		}
 		if (task.getWeakElement() != null && s != Style.MAGIC)
 		{
-			sb.append(" (Zwak voor ").append(task.getWeakElement()).append("-spells als je magic gebruikt.)");
+			sb.append(" (Weak to ").append(task.getWeakElement()).append(" spells if you use magic.)");
 		}
 		a.attackAdvice = sb.toString().trim();
 	}
@@ -589,7 +589,7 @@ public final class Advisor
 			int n = catacombs ? Math.max(1, opt.prayerPots / 2) : opt.prayerPots;
 			addSupply(a, "Prayer", patterns("Prayer potion(4)", "Super restore(4)", "re:Prayer potion\\([1-3]\\)",
 				"re:Super restore\\([1-3]\\)"), n, false,
-				"voor " + task.getPrayer() + (catacombs ? " (minder nodig: botten geven prayer terug)" : ""));
+				"for " + task.getPrayer() + (catacombs ? " (fewer needed: bones restore prayer)" : ""));
 		}
 
 		// 5. Boost
@@ -615,7 +615,7 @@ public final class Advisor
 		{
 			addSupply(a, "Antifire", patterns("Extended super antifire(4)", "Super antifire potion(4)",
 				"Extended antifire(4)", "Antifire potion(4)"), 2, true,
-				dragonShieldNeeded ? "samen met je anti-dragon shield" : "super antifire: geen schild nodig");
+				dragonShieldNeeded ? "together with your anti-dragon shield" : "super antifire: no shield needed");
 		}
 
 		// 7. Antipoison / antivenom
@@ -649,12 +649,12 @@ public final class Advisor
 			&& weapon.gear.getNote().toLowerCase(Locale.ROOT).contains("autocast"))
 		{
 			addSupply(a, "Rune pouch", patterns("Divine rune pouch", "Rune pouch"), 1, false,
-				"runes voor je autocast-spell");
+				"runes for your autocast spell");
 		}
 
 		// 11. Weg-teleport
-		addSupply(a, "Terug", patterns("re:Construct\\. cape(\\(t\\))?", "re:Max cape", "Teleport to house",
-			"re:Ring of dueling\\(\\d\\)"), 1, false, "naar huis of bank als het misgaat");
+		addSupply(a, "Escape", patterns("re:Construct\\. cape(\\(t\\))?", "re:Max cape", "Teleport to house",
+			"re:Ring of dueling\\(\\d\\)"), 1, false, "to your house or a bank if things go wrong");
 
 		// 12. Handig, alleen als je het hebt
 		addOptional(a, "Bonecrusher", "Bonecrusher necklace", "Bonecrusher");
@@ -663,7 +663,7 @@ public final class Advisor
 		addOptional(a, "Gem bag", "Open gem bag", "Gem bag");
 		if (top != null && top.isMulti())
 		{
-			a.tips.add(top.getName() + " is multi-combat: een multi-wapen of burst/barrage is daar extra snel.");
+			a.tips.add(top.getName() + " is multi-combat: a multi-target weapon or burst/barrage is extra fast there.");
 		}
 	}
 
@@ -677,17 +677,17 @@ public final class Advisor
 				a.supplies.add(new Advice.SupplyPick(label, e.getName(), e.getId(), e.getQuantity(), amount, required, note));
 				if (e.getQuantity() < amount && required)
 				{
-					a.warnings.add("Je hebt maar " + e.getQuantity() + "x " + e.getName() + ".");
+					a.warnings.add("You only have " + e.getQuantity() + "x " + e.getName() + ".");
 				}
 				return;
 			}
 		}
 		String want = options.isEmpty() ? label : options.get(0).getLabel();
 		a.supplies.add(new Advice.SupplyPick(label, null, -1, 0, amount, required,
-			note == null ? "niet gevonden, bijv. " + want : note + " (niet gevonden, bijv. " + want + ")"));
+			note == null ? "not found, e.g. " + want : note + " (not found, e.g. " + want + ")"));
 		if (required)
 		{
-			a.warnings.add("Je hebt geen " + want + " (" + label + ").");
+			a.warnings.add("You don't have any " + want + " (" + label + ").");
 		}
 	}
 
@@ -698,7 +698,7 @@ public final class Advisor
 			OwnedItems.Entry e = owned.find(p);
 			if (e != null)
 			{
-				a.supplies.add(new Advice.SupplyPick(label, e.getName(), e.getId(), e.getQuantity(), 1, false, "handig"));
+				a.supplies.add(new Advice.SupplyPick(label, e.getName(), e.getId(), e.getQuantity(), 1, false, "handy"));
 				return;
 			}
 		}
@@ -722,11 +722,11 @@ public final class Advisor
 		}
 		if (all)
 		{
-			a.supplies.add(new Advice.SupplyPick("Cannon", "Dwarf multicannon (4 delen)", -1, 1, 1, false, null));
+			a.supplies.add(new Advice.SupplyPick("Cannon", "Dwarf multicannon (4 parts)", -1, 1, 1, false, null));
 		}
 		else
 		{
-			a.supplies.add(new Advice.SupplyPick("Cannon", null, -1, 0, 1, false, "niet alle 4 cannon-delen gevonden"));
+			a.supplies.add(new Advice.SupplyPick("Cannon", null, -1, 0, 1, false, "not all 4 cannon parts found"));
 		}
 		addSupply(a, "Cannonballs", patterns("Granite cannonball", "Cannonball"), 500, false, null);
 	}

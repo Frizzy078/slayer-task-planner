@@ -7,7 +7,7 @@ public enum AttackType
 	SLASH("Slash", Style.MELEE),
 	CRUSH("Crush", Style.MELEE),
 	LIGHT("Light (darts/knives)", Style.RANGED),
-	STANDARD("Standard (pijlen)", Style.RANGED),
+	STANDARD("Standard (arrows)", Style.RANGED),
 	HEAVY("Heavy (bolts)", Style.RANGED);
 
 	private final String label;

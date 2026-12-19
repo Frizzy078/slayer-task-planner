@@ -62,7 +62,7 @@ public class AdvisorTest
 	{
 		Advice a = advise("Gargoyles", owned("Abyssal whip"), new Advisor.Options());
 		assertEquals("Abyssal whip", a.gear(Slot.WEAPON).item);
-		assertTrue(a.attackAdvice, a.attackAdvice.contains("zwak voor Crush"));
+		assertTrue(a.attackAdvice, a.attackAdvice.contains("weak to Crush"));
 		assertTrue(a.warnings.stream().anyMatch(w -> w.contains("Rock hammer")));
 	}
 

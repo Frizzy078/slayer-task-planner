@@ -1,7 +1,7 @@
 # Slayer Task Planner
 
 A RuneLite plugin that reads your current Slayer task and what you own (bank, inventory, equipment),
-and tells you how to prepare for it. The panel text is in Dutch.
+and tells you how to prepare for it.
 
 ## Features
 

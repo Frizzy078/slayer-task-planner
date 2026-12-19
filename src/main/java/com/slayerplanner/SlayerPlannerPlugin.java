@@ -204,7 +204,7 @@ public class SlayerPlannerPlugin extends Plugin
 		{
 			if (client.getGameState() != GameState.LOGGED_IN)
 			{
-				SwingUtilities.invokeLater(() -> panel.showMessage("Log in om je slayer task te zien."));
+				SwingUtilities.invokeLater(() -> panel.showMessage("Log in to see your slayer task."));
 				return;
 			}
 			SlayerTaskReader.Task current = SlayerTaskReader.read(client);
@@ -212,7 +212,7 @@ public class SlayerPlannerPlugin extends Plugin
 			if (chosen == null || chosen.trim().isEmpty())
 			{
 				SwingUtilities.invokeLater(() -> panel.showMessage(
-					"Geen slayer task gevonden. Haal een task bij een slayer master, of kies hierboven een task."));
+					"No slayer task found. Get a task from a slayer master, or pick a task above."));
 				highlightIds = Collections.emptySet();
 				return;
 			}
@@ -240,11 +240,11 @@ public class SlayerPlannerPlugin extends Plugin
 			}
 			if (!containers.containsKey(BANK))
 			{
-				advice.warnings.add(0, "Open je bank één keer, dan kijk ik ook naar wat daarin zit.");
+				advice.warnings.add(0, "Open your bank once so your bank items are included.");
 			}
 			else if (bankFromSave)
 			{
-				advice.tips.add(0, "Bank-inhoud van je vorige bankbezoek.");
+				advice.tips.add(0, "Using your bank contents from your last bank visit.");
 			}
 			highlightIds = Collections.unmodifiableSet(advice.highlightIds);
 			boolean auto = manualTask == null;

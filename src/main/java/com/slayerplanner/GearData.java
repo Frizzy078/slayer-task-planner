@@ -87,7 +87,7 @@ public final class GearData
 			g("Twisted bow").twoHanded().ammo(Gear.Ammo.ARROWS).types(STANDARD),
 			Gear.of("Bow of faerdhinen", "bow of faerdhinen( \\(c\\))?").twoHanded().types(STANDARD),
 			g("Zaryte crossbow").ammo(Gear.Ammo.BOLTS).types(HEAVY),
-			g("Toxic blowpipe").twoHanded().note("vergeet scales en darts niet").types(LIGHT),
+			g("Toxic blowpipe").twoHanded().note("don't forget scales and darts").types(LIGHT),
 			g("Venator bow").twoHanded().ammo(Gear.Ammo.ARROWS).types(STANDARD),
 			g("Armadyl crossbow").ammo(Gear.Ammo.BOLTS).types(HEAVY),
 			g("Dragon crossbow").ammo(Gear.Ammo.BOLTS).types(HEAVY),
@@ -128,8 +128,8 @@ public final class GearData
 			g("Iban's staff (u)").twoHanded().note("autocast Iban Blast"),
 			g("Slayer's staff (e)").twoHanded().note("autocast Magic Dart"),
 			g("Slayer's staff").twoHanded().note("autocast Magic Dart"),
-			Gear.of("Kodai wand", "kodai wand").note("autocast je beste standaard-spell"),
-			g("Master wand").note("autocast je beste standaard-spell"),
+			Gear.of("Kodai wand", "kodai wand").note("autocast your best standard spell"),
+			g("Master wand").note("autocast your best standard spell"),
 			g("Staff of fire").twoHanded().note("autocast Fire Bolt/Blast/Wave/Surge")));
 		g.put(Slot.SHIELD, list(g("Elidinis' ward (f)"), g("Elidinis' ward"), g("Arcane spirit shield"),
 			g("Tome of fire"), g("Book of the dead"), g("Mage's book"), g("Malediction ward"), g("Unholy book")));

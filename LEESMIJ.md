@@ -1,6 +1,6 @@
 # Slayer Task Planner (RuneLite plugin)
 
-Kijkt naar je huidige slayer task en naar je bank, inventory en equipment, en vertelt je:
+Kijkt naar je huidige slayer task en naar je bank, inventory en equipment, en vertelt je (de teksten in de plugin zijn Engels):
 
 - **Waar**: de beste plekken voor de task, met teleport (en of je die teleport hebt).
   Konar-task? Dan alleen de plek die Konar wil.

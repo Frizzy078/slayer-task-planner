@@ -17,8 +17,8 @@ import net.runelite.client.ui.PluginPanel;
 /** Zijpaneel: task-keuze, opties en het advies. */
 class SlayerPlannerPanel extends PluginPanel
 {
-	private static final String AUTO = "Automatisch (huidige task)";
-	private static final String[] STYLES = {"Stijl: automatisch", "Melee", "Ranged", "Magic"};
+	private static final String AUTO = "Automatic (current task)";
+	private static final String[] STYLES = {"Style: automatic", "Melee", "Ranged", "Magic"};
 
 	private static final String GOLD = "#ffb000";
 	private static final String GREEN = "#5fd35f";
@@ -46,7 +46,7 @@ class SlayerPlannerPanel extends PluginPanel
 		}
 		names.subList(1, names.size()).sort(String.CASE_INSENSITIVE_ORDER);
 		taskBox = new JComboBox<>(names.toArray(new String[0]));
-		taskBox.setToolTipText("Kies een andere task om vooruit te plannen");
+		taskBox.setToolTipText("Pick another task to plan ahead");
 		taskBox.addActionListener(e ->
 		{
 			String sel = (String) taskBox.getSelectedItem();
@@ -60,12 +60,12 @@ class SlayerPlannerPanel extends PluginPanel
 			plugin.setManualStyle(i <= 0 ? null : Style.values()[i - 1]);
 		});
 
-		kourendBox = new JCheckBox("Liefst in Kourend (Catacombs)", config.preferKourend());
+		kourendBox = new JCheckBox("Prefer Kourend (Catacombs)", config.preferKourend());
 		kourendBox.addActionListener(e -> plugin.setOption("preferKourend", kourendBox.isSelected()));
-		cannonBox = new JCheckBox("Cannon gebruiken", config.useCannon());
+		cannonBox = new JCheckBox("Use cannon", config.useCannon());
 		cannonBox.addActionListener(e -> plugin.setOption("useCannon", cannonBox.isSelected()));
 
-		JButton refresh = new JButton("Ververs");
+		JButton refresh = new JButton("Refresh");
 		refresh.addActionListener(e -> plugin.refresh());
 
 		JPanel controls = new JPanel(new GridLayout(0, 1, 0, 4));
@@ -84,7 +84,7 @@ class SlayerPlannerPanel extends PluginPanel
 
 		add(controls, BorderLayout.NORTH);
 		add(body, BorderLayout.CENTER);
-		showMessage("Log in om je slayer task te zien.");
+		showMessage("Log in to see your slayer task.");
 	}
 
 	void showMessage(String msg)
@@ -107,13 +107,13 @@ class SlayerPlannerPanel extends PluginPanel
 		h.append("</h2>");
 		if (!auto)
 		{
-			h.append("<div style='color:").append(GREY).append("'>Zelf gekozen task (vooruit plannen)</div>");
+			h.append("<div style='color:").append(GREY).append("'>Chosen task (planning ahead)</div>");
 		}
 		if (a.konarArea != null && !a.konarArea.isEmpty())
 		{
 			h.append("<div>Konar: <b>").append(esc(a.konarArea)).append("</b></div>");
 		}
-		h.append("<div>Stijl: <b>").append(a.style.getLabel()).append("</b> <span style='color:").append(GREY)
+		h.append("<div>Style: <b>").append(a.style.getLabel()).append("</b> <span style='color:").append(GREY)
 			.append("'>(").append(esc(a.styleReason)).append(")</span></div>");
 		if (a.prayer != null)
 		{
@@ -138,10 +138,10 @@ class SlayerPlannerPanel extends PluginPanel
 		}
 
 		// ---- locatie
-		section(h, "Waar");
+		section(h, "Where");
 		if (a.locations.isEmpty())
 		{
-			h.append("<div style='color:").append(GREY).append("'>Geen locaties bekend; zie de OSRS Wiki.</div>");
+			h.append("<div style='color:").append(GREY).append("'>No known locations; see the OSRS Wiki.</div>");
 		}
 		boolean first = true;
 		for (Advice.LocationPick lp : a.locations)
@@ -182,7 +182,7 @@ class SlayerPlannerPanel extends PluginPanel
 				}
 				if (lp.teleportItem != null)
 				{
-					h.append("<div style='color:").append(GREEN).append("'>Je hebt: ").append(esc(lp.teleportItem)).append("</div>");
+					h.append("<div style='color:").append(GREEN).append("'>You own: ").append(esc(lp.teleportItem)).append("</div>");
 				}
 			}
 			first = false;
@@ -201,7 +201,7 @@ class SlayerPlannerPanel extends PluginPanel
 			}
 			else if (g.missingRequired)
 			{
-				h.append("<span style='color:").append(RED).append("'>mist: ").append(esc(g.suggestion)).append("</span>");
+				h.append("<span style='color:").append(RED).append("'>missing: ").append(esc(g.suggestion)).append("</span>");
 			}
 			else if (g.suggestion != null)
 			{
@@ -220,7 +220,7 @@ class SlayerPlannerPanel extends PluginPanel
 		h.append("</table>");
 
 		// ---- inventaris
-		section(h, "Inventaris");
+		section(h, "Inventory");
 		for (Advice.SupplyPick s : a.supplies)
 		{
 			h.append("<div style='margin-top:2px'>");
@@ -230,7 +230,7 @@ class SlayerPlannerPanel extends PluginPanel
 				h.append("<span style='color:").append(GREEN).append("'>").append(amount).append(esc(s.item)).append("</span>");
 				if (s.amount > 1 && s.have < s.amount)
 				{
-					h.append(" <span style='color:").append(RED).append("'>(je hebt ").append(s.have).append(")</span>");
+					h.append(" <span style='color:").append(RED).append("'>(you have ").append(s.have).append(")</span>");
 				}
 			}
 			else
